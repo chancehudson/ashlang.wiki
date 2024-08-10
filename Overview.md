@@ -12,6 +12,6 @@ Memory is statically laid out at compile time. Each scope defines a start index,
 
 Functions reserve the first slots in their memory for any memory based arguments. Before a caller executes a function they are responsible for writing the memory arguments into the functions memory space, or zero-ing the memory as appropriate.
 
-Stack based arguments are passed on the stack, and are expected to be on the top of the stack at invocation. The function will remove arguments from the stack and push a single stack element as a return value. If the function does not explicitly return scalar the value `0` is returned.
+Stack based arguments are passed on the stack, and are expected to be on the top of the stack at invocation. The function will remove arguments from the stack and push a single stack element as a return value. If the function does not explicitly return a scalar the value `0` is returned.
 
 Memory return values will be stored at a special offset in the function memory. These values exist in memory until the next invocation of the function. If values need to exist longer they should be explicitly copied before the next invocation.
